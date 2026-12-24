@@ -535,7 +535,7 @@ class Controller:
         #
         # Emitted so a dashboard can plot EXPECTED against ACTUAL. Without these a graph shows
         # only where the fans are, never where the configuration says they should be, so a
-        # daemon that is silently mis-applying duty looks identical to one working perfectly.
+        # daemon that is silently misapplying duty looks identical to one working perfectly.
         # They are constants per config, which is the point: they become the reference line.
         lines += [
             "# HELP fand_sensor_floor_celsius Temperature below which this sensor demands nothing.",

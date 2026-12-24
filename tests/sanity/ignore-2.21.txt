@@ -1,3 +1,7 @@
+.githooks/pre-commit shebang # template-core's hook shim, not collection content
+.githooks/pre-push shebang # template-core's hook shim, not collection content
+make/prek_lint.py pylint:disallowed-name # template-core's tooling, not collection content
+tools/dev.py pylint:disallowed-name # template-core's tooling, not collection content
 ci/affected-scenarios.sh shellcheck:SC2086
 ci/affected-scenarios.sh shellcheck:SC2164
 roles/asus_tuf_b850m_bios/files/parse_bios_page.py shebang

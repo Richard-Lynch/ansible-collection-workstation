@@ -236,7 +236,7 @@ check(
 
 print("metrics describe the CURVE, not just the current point")
 # Without these a dashboard can only plot where the fans ARE, never where the configuration
-# says they SHOULD be — so a daemon silently mis-applying duty looks identical to a healthy one.
+# says they SHOULD be — so a daemon silently misapplying duty looks identical to a healthy one.
 mhw = pathlib.Path(tempfile.mkdtemp())
 (mhw / "pwm2_enable").write_text("1\n")
 (mhw / "pwm2").write_text("100\n")

@@ -7,7 +7,7 @@
 # crash-loops after the play has reported success. And this is the ONLY check on the types: an
 # entrypoint reached with `tasks_from:` skips the argument spec. So each value is cast with a
 # default that is itself out of range — `float(-1)` — because a bare `| float` turns an
-# unparseable string into 0.0, which would pass a 0-100 gate and render `--brightness bright`.
+# unparsable string into 0.0, which would pass a 0-100 gate and render `--brightness bright`.
 - name: Validate brightness and breathing
   ansible.builtin.assert:
     that:

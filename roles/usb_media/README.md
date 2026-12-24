@@ -192,7 +192,7 @@ Run it in two phases for a meaningful interval:
 but bounded by how long you will sit there. Minutes catch only gross faults.
 
 **Do not write to the device between the phases**, including with another run of this test. Both traps
-below are detected rather than mis-reported:
+below are detected rather than misreported:
 
 - Blocks carrying a **different nonce** mean something overwrote them, so the verdict is
   `INCONCLUSIVE` — a spoiled measurement, not evidence about the hardware. Reporting that as
