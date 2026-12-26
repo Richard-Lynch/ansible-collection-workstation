@@ -9,6 +9,12 @@ All notable changes to this collection are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the collection
 uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- `config_fan_control`: a comment in `fand.py` is respelled ("misapplying"). The daemon's behaviour is unchanged, but the file's checksum is not, so the first converge after the next release restarts the fan daemon once where `fand_apply` and `fand_enabled` are true.
+
 ## [1.2.0] — 2026-11-20
 
 ### Added

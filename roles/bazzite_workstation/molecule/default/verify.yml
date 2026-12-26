@@ -387,7 +387,7 @@
       loop:
         - {name: owner, expect: pass, b: 20, d: 7.5, p: 4.0, r: 20.0}
         - {name: defaults, expect: pass, b: 100.0, d: 0.0, p: 4.0, r: 20.0}
-        - {name: unparseable, expect: fail, b: bright, d: 0.0, p: 4.0, r: 20.0}
+        - {name: unparsable, expect: fail, b: bright, d: 0.0, p: 4.0, r: 20.0}
         - {name: brightness-high, expect: fail, b: 101, d: 0.0, p: 4.0, r: 20.0}
         - {name: depth-negative, expect: fail, b: 20, d: -1, p: 4.0, r: 20.0}
         - {name: rate-huge, expect: fail, b: 20, d: 7.5, p: 4.0, r: 1e9}

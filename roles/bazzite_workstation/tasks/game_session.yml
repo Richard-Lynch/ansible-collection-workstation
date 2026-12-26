@@ -133,7 +133,7 @@
       - "RUNNING argv: {{ _bz_gs_running.stdout_lines | default([]) | default(['(none found)'], true) }}"
       # THREE OUTCOMES, NOT TWO. "no session found" must not read as "matches" — that is the
       # silent-guard shape this check already fell into once (see the task above), where an
-      # unparseable read and a converged session were indistinguishable. Stated separately so a
+      # unparsable read and a converged session were indistinguishable. Stated separately so a
       # broken read can never present as a clean one.
       - >-
         {{ 'CANNOT TELL: no running gamescope found, so there is nothing to compare the declared

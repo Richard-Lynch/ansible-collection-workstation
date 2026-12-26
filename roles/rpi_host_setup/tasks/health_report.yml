@@ -10,7 +10,7 @@
   # as "the SSD is failing", which sends the investigation to the wrong component entirely.
   ansible.builtin.command:
     cmd: vcgencmd get_throttled
-  register: _rpi_thr
+  register: _rpi_throttled
   changed_when: false
   failed_when: false
 
@@ -49,7 +49,7 @@
     msg:
       - "{{ inventory_hostname }}"
       - "  temperature: {{ _rpi_temp.stdout | default('?') | regex_replace('temp=', '') }}"
-      - "  throttling:  {{ _rpi_thr.stdout | default('?') }}{{ '   <- ANY non-zero value needs investigating; check the PSU before the disk' if (_rpi_thr.stdout |
+      - "  throttling:  {{ _rpi_throttled.stdout | default('?') }}{{ '   <- ANY non-zero value needs investigating; check the PSU before the disk' if (_rpi_throttled.stdout |
         default('=0x0')).split('=')[-1] not in ['0x0', '0'] else '' }}"
       - "  root fs:     {{ _rpi_df.stdout_lines[-1] | default('?') }}"
       - "  kernel I/O errors this boot: {{ (_rpi_fserr.stdout_lines | default([]) | length) }}"

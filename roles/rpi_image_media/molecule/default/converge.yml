@@ -30,7 +30,10 @@
             rpi_image_hostname: rpi-a
             rpi_image_user: operator
             rpi_image_password_hash: "{{ _good_hash }}"
-            rpi_image_authorized_key: "-----BEGIN OPENSSH PRIVATE KEY-----\nb3Blb\n-----END OPENSSH PRIVATE KEY-----"
+            # Not a key: the public-key-shaped test line with the words OPENSSH PRIVATE KEY where
+            # its comment goes. It starts with `ssh-`, so only the guard's "contains PRIVATE KEY"
+            # clause can refuse it; the "starts like a public key" clause accepts it.
+            rpi_image_authorized_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAItest OPENSSH PRIVATE KEY"
             rpi_image_apply: true
         - name: SENTINEL — the guard did not fire
           ansible.builtin.fail:

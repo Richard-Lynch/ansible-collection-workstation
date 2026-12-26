@@ -45,3 +45,19 @@ log_dir = "var/trap-hits"
 [boundary]
 engine_roots = ["roles", "plugins"]
 patterns = []
+
+[dependencies]
+# devkit check dependencies (DEP-02..05). No requirements file is pip-installed here. The baseline
+# holds only template-core's files, which ansible-devkit's whole-repo check still reads; each has
+# its reason.
+requirement_files = []
+baseline = "deps-baseline.json"
+
+[workflow_fork_guard]
+# template-core's callers (core.yml, ansible.yml) call the fleet's reusable workflows at a release
+# tag (template-core OD-6); they are trusted on the terms FORKGUARD-02 gives devkit's own.
+trusted_reusable_repos = ["Richard-Lynch/workflows-python"]
+
+[lab_triggers]
+privileged_labels = ["lab"]
+unprivileged_labels = ["isolated"]
